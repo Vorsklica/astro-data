@@ -5,10 +5,10 @@ const { latitude, longitude } = config.location;
 const timezone = config.timezone;
 
 const moonPhases = [
-  { value: 0, name: "Новий Місяць" },
-  { value: 0.25, name: "Перша чверть" },
+  { value: 0, name: "Молодик" },
+  { value: 0.25, name: "1-ша чв." },
   { value: 0.5, name: "Повня" },
-  { value: 0.75, name: "Остання чверть" },
+  { value: 0.75, name: "Ост. чв." },
 ];
 
 // Визначення UTC-зсуву для конкретної дати
@@ -199,9 +199,9 @@ function getMoonPhase(phase) {
   }
   if (phase < 0.225) return "Молодик";
   if (phase < 0.275) return "Перша чверть";
-  if (phase < 0.475) return "Зростаючий опуклий Місяць";
+  if (phase < 0.475) return "Зростаючий";
   if (phase < 0.525) return "Повня";
-  if (phase < 0.725) return "Спадаючий опуклий Місяць";
+  if (phase < 0.725) return "Спадаючий";
   if (phase < 0.775) return "Остання чверть";
 
   return "Старий Місяць";

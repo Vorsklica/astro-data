@@ -2,8 +2,8 @@ import { readFile, writeFile } from "node:fs/promises";
 
 import { config } from "../config.js";
 import { getDailyAstronomy } from "./suncalc.js";
-import { formatTelegramPost } from "./format.js";
-import { sendTelegramMessage } from "./telegram.js";
+import { generateCalendarImage } from "./calendar/calendar-image.js";
+import { sendTelegramPhoto } from "./telegram.js";
 
 async function main() {
   try {
@@ -33,17 +33,13 @@ async function main() {
 
     // Отримання астрономічних даних
     console.log("Розрахунок астрономічних даних...");
-    const raw = await getDailyAstronomy(date);
+    const data = await getDailyAstronomy(date);
     console.log("Астрономічні дані розраховано.");
 
-    // Дані вже підготовлені модулем SunCalc
-    const data = raw;
-
-    // Формування допису
-    const message = formatTelegramPost(data);
-
-    console.log("\nПідготовлений допис:\n");
-    console.log(message);
+    // Створення календарного зображення
+    console.log("Створення календарного зображення...");
+    const imagePath = await generateCalendarImage(data);
+    console.log(`Зображення створено: ${imagePath}`);
 
     // Тестовий режим — без публікації
     if (process.argv.includes("--dry-run")) {
@@ -51,13 +47,13 @@ async function main() {
       return;
     }
 
-    // Публікація
-    const result = await sendTelegramMessage(message);
+    // Публікація лише зображення
+    const result = await sendTelegramPhoto(imagePath);
 
     // Збереження дати після успішної публікації
     await writeFile(config.stateFile, date, "utf8");
 
-    console.log("\nДопис успішно опубліковано!");
+    console.log("\nКалендар успішно опубліковано!");
     console.log(`Message ID: ${result.message_id}`);
   } catch (error) {
     console.error("Помилка виконання:", error.message);
