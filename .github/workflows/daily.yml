@@ -2,9 +2,6 @@ name: Daily Astronomy Post
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "14 6 * * *"
-      timezone: "Europe/Kyiv"
 
 permissions:
   contents: write
